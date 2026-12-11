@@ -28,9 +28,8 @@ This index explains where approved visual and presentation files belong in this 
 - Build guide and approved live-platform walkthrough materials.
 
 ### 04 — Needs survey
-- Survey questions and public survey link.
-- Aggregated results only.
-- Do not upload raw response sheets unless they have been reviewed and explicitly cleared for public release.
+- Keep only summarized findings in the public repository.
+- Do not publish the public form link, question sheet, raw responses, contact details, or individual submissions here.
 
 ### 05 — Presentation and testing
 - Presentation PDF, outline, and design reference.
