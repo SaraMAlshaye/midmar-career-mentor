@@ -1,26 +1,28 @@
 # Team & Prototype Testing
 
 ## Team
-- Rahma Rashid Alsharif — team lead and domain specialist.
+
+- Rahma Rashid Alsharif — Team Lead & Domain Specialist.
 - Sara Mohammed Alshaye.
 - Othman Mohammed Alomairy.
 
-## Early tester feedback
-أرسلت المنصة إلى أشخاص أبدوا رغبتهم في التجربة في الاستبيان. وثيقة الفريق وردود المختبرين تسجل ردين، مع استخدامهما في العرض دون الاسم أو رقم التواصل.
+Midmar is a collaborative project. This repository documents shared project work and does not imply individual ownership of the full product.
 
-### What testers valued
-- تعريف الأدوار.
-- تفسير سبب ملاءمة المجال.
-- قسم «كيف تبدأ» والخطوات الأساسية.
+## Early prototype feedback
 
-### Improvement opportunities
-- جعل «وين تلقى هذا الدور» مختلفًا حسب طبيعة الدور.
-- زيادة الأسئلة لتحسين دقة تحديد الدور.
+The team collected early feedback on the prototype and reviewed it to identify what was clear to users and what could be improved.
 
-### Recorded ratings
-- ملاءمة الترشيح: 4/5 و3.5/5.
-- المتوسط: 3.75/5.
-- نية الترشيح للآخرين: نعم من المختبرين الاثنين.
+### What worked well
 
-## Public sharing
-لا تنشر رسائل واتساب أو صور ردود الأفراد أو أي بيانات شخصية. استخدم الملخصات المجمعة فقط، حتى لو كانت الأسماء محذوفة من لقطة الشاشة.
+- Introducing career roles that users may not have known about.
+- Explaining why a suggested role could fit a person's skills.
+- Providing practical first steps through the “How to start” section.
+
+### Opportunities to improve
+
+- Make suggested places to find each role more specific to that role.
+- Refine the questions to improve recommendation relevance.
+
+## Privacy
+
+Only general, non-identifying feedback themes are documented here. Do not publish individual messages, screenshots, names, contact details, or identifiable tester responses.
