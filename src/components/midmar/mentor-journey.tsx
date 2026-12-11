@@ -14,16 +14,42 @@ type Screen = "splash" | "welcome" | "skills" | "experience" | "analysis" | "res
 type Theme = "system" | "light" | "dark";
 const arabicNumber = (number: number) => number.toLocaleString("ar-SA");
 
+const ROLE_METADATA: Record<string, { field: string; summary: string }> = {
+  "graphic-designer": { field: "الإبداع والمحتوى", summary: "يصمم هويات الفرق والبطولات والمواد البصرية مثل بوسترات المباريات وبطاقات النتائج." },
+  "video-editor": { field: "الإبداع والمحتوى", summary: "يحوّل لقطات المباريات والمقابلات والفعاليات إلى مقاطع قصيرة ومحتوى مرئي." },
+  "content-creator": { field: "الإبداع والمحتوى", summary: "يبتكر أفكاراً وسيناريوهات ومحتوى يعرّف الجمهور بالفرق والألعاب والبطولات." },
+  "motion-designer": { field: "الإبداع والمحتوى", summary: "يصمم الرسوم المتحركة والعناوين والانتقالات المستخدمة في البث ومقاطع الفرق." },
+  "shoutcaster": { field: "البث والتعليق", summary: "يصف مجريات المباراة مباشرة ويشرح اللحظات الحاسمة للجمهور بأسلوب واضح وحيوي." },
+  "esports-host": { field: "البث والتعليق", summary: "يقدم فقرات البطولات والمقابلات والإعلانات المباشرة ويربط بين الجمهور والضيوف." },
+  "broadcast-producer": { field: "البث والتعليق", summary: "ينسق عناصر البث من الجدول والفقرات والطاقم إلى جودة تنفيذ العرض المباشر." },
+  "observer": { field: "البث والتعليق", summary: "يتابع منظور اللعب ويختار اللقطات والزوايا التي تساعد الجمهور على فهم مجريات المنافسة." },
+  "esports-coach": { field: "الأداء والفرق", summary: "يساعد اللاعبين على تطوير الأداء والتواصل والانضباط والاستعداد للمنافسات." },
+  "team-analyst": { field: "الأداء والفرق", summary: "يدرس بيانات المباريات واللقطات لاستخراج الأنماط ونقاط القوة والضعف التي تدعم قرارات الفريق." },
+  "team-manager": { field: "الأداء والفرق", summary: "ينظم شؤون الفريق اليومية ويتابع الجداول والتواصل والاحتياجات اللوجستية للاعبين." },
+  "player-experience-coordinator": { field: "الأداء والفرق", summary: "ينظم رحلة اللاعبين في الفعاليات من التسجيل والاستقبال إلى الدعم والتواصل بعد انتهاء المنافسة." },
+  "tournament-coordinator": { field: "الأعمال والتشغيل", summary: "ينظم جداول المباريات والتسجيل والتواصل مع الفرق والحكام لضمان سير البطولة." },
+  "event-manager": { field: "الأعمال والتشغيل", summary: "يدير تخطيط وتنفيذ الفعاليات والبطولات بما يشمل الموقع والميزانية والموردين وتجربة الجمهور." },
+  "partnerships-coordinator": { field: "الأعمال والتشغيل", summary: "يبني علاقات مع الشركاء والعلامات التجارية ويجهز عروض التعاون والرعاية للفرق والبطولات." },
+  "esports-marketing-specialist": { field: "الأعمال والتشغيل", summary: "يخطط حملات تسويقية تزيد الوعي والتفاعل والحضور للفرق والبطولات والمنتجات." },
+  "esports-data-analyst": { field: "التقنية والمجتمع", summary: "يحلل بيانات البطولات والجمهور والأداء لاستخراج رؤى تساعد الفرق والمنظمين على اتخاذ قرارات أفضل." },
+  "esports-software-developer": { field: "التقنية والمجتمع", summary: "يبني أدوات ومنصات تدعم البطولات والفرق والمجتمعات مثل التسجيل والجداول ولوحات النتائج." },
+  "community-manager": { field: "التقنية والمجتمع", summary: "يبني مجتمع اللاعبين والجمهور ويحافظ على تفاعله وينظم النقاشات والأنشطة الرقمية." },
+  "broadcast-technical-operator": { field: "التقنية والمجتمع", summary: "يشغل التجهيزات والبرامج التقنية للصوت والصورة والبث المباشر ويتابع جودة الإشارة." }
+};
+const FIELD_DESCRIPTIONS: Record<string, string> = {
+  "الإبداع والمحتوى": "تصميم الهويات وصناعة المحتوى المرئي والتحريري للفرق والبطولات.",
+  "البث والتعليق": "التقديم والتعليق وإنتاج البث ومتابعة مجريات المنافسات.",
+  "الأداء والفرق": "تطوير أداء اللاعبين وتنظيم عمل الفرق وتجربة المشاركين.",
+  "الأعمال والتشغيل": "تنظيم البطولات والفعاليات والتسويق والشراكات.",
+  "التقنية والمجتمع": "بناء الأدوات التقنية وتحليل البيانات وتنمية مجتمعات الإيسبورت."
+};
+
 function Stripes({ top = false }: { top?: boolean }) {
   return <div className={`corner-stripes ${top ? "corner-top" : "corner-bottom"}`} aria-hidden="true"><span /><span /><span /></div>;
 }
 
 function RoleCard({ role, index, open, onToggle }: { role: Role; index: number; open: boolean; onToggle: () => void }) {
-  const description = role.id === "graphic-designer"
-    ? "يصمم هويات الفرق وبوسترات المباريات، ويحوّل أفكار الفريق إلى محتوى بصري."
-    : role.id === "tournament-coordinator"
-      ? "ينظّم البطولة يوم الحدث: الجدول والتواصل والتنسيق مع الحكام والفرق."
-      : "يبني علاقات مع العلامات التجارية ويجهز عروض رعاية للفرق والبطولات.";
+  const description = ROLE_METADATA[role.id]?.summary ?? "دور مهني في قطاع الرياضات الإلكترونية.";
   return (
     <article className={`role-card ${open ? "is-open" : ""}`}>
       <Button variant="ghost" className="role-title-button" onClick={onToggle} aria-expanded={open} aria-controls={`role-${role.id}`}>
@@ -201,7 +227,7 @@ export function MentorJourney() {
       </>}
 
       {screen === "result" && result && <>
-        <section className="screen-content"><p className="result-eyebrow">مجالك المناسب</p><h1 className="screen-heading">الإبداع والمحتوى</h1><p className="screen-subtitle">هذي ٣ أدوار تناسبك، مرتبة من الأنسب لك.</p>
+        <section className="screen-content"><p className="result-eyebrow">مجالك المناسب</p><h1 className="screen-heading">{ROLE_METADATA[result.roles[0]?.id]?.field ?? "مجالك الأقرب"}</h1><p className="screen-subtitle">هذي ٣ أدوار تناسبك، مرتبة من الأنسب لك.</p>
           {result.roles.map((role, index) => <div key={role.id}>{index === 1 && <p className="other-roles-label">أدوار ثانية تناسبك</p>}<RoleCard role={role} index={index} open={openRole === index} onToggle={() => setOpenRole(index)} /></div>)}
         </section><footer className="journey-footer"><Button variant="action" size="journey" onClick={() => setScreen("plan")}>كيف أبدأ {selectedRole?.name_ar}؟</Button><Button variant="quiet" size="journey" onClick={restart}>ابدأ من جديد</Button></footer>
       </>}
@@ -210,7 +236,7 @@ export function MentorJourney() {
         <section className="screen-content"><p className="result-eyebrow">دورك الأنسب</p><h1 className="screen-heading plan-title">{selectedRole.name_ar}</h1>
           <div className="first-step"><strong className="text-highlight">أول خطوة لك</strong><p>ابدأ مشروعك الصغير هذا الأسبوع، وشاركه في أول مكان من القائمة تحت.</p></div>
           <h2 className="section-title"><span className="number-label">١</span>مشروعك العملي</h2>
-          {selectedRole.plan.map((project) => <div className="plan-project" key={project.title}><h3>{project.title}</h3><ol className="plan-tasks"><li><span className="number-label">١</span>{project.detail}</li><li><span className="number-label">٢</span>{selectedRole.id === "graphic-designer" ? "اختر هوية بصرية، وجهز التصاميم في فيقما." : "اكتب خطة واضحة: الجدول، توزيع الأدوار والتواصل."}</li><li><span className="number-label">٣</span>{selectedRole.id === "graphic-designer" ? "شارك البوسترات مع الفريق، واطلب ملاحظاتهم." : "طبّق الخطة مع فريق صغير أو افتراضي، ووثّق وش صار."}</li></ol><p className="plan-deliverable"><strong>وش يطلع في يدك:</strong> مشروع عملي تضيفه لأعمالك وتشارك فيه اللي تعرف تسويه. <span className="text-highlight">المدة: {project.time}</span></p></div>)}
+          <ol className="plan-tasks">{selectedRole.plan.map((step, index) => <li key={step.title}><span className="number-label">{arabicNumber(index + 1)}</span><div><strong>{step.title}</strong><p>{step.detail}</p><span className="text-highlight">المدة: {step.time}</span></div></li>)}</ol>
           <h2 className="section-title"><span className="number-label">٢</span>وين تلقى أهل هذا الدور</h2>
           <div className="place-item"><h3>مجتمعات الإيسبورت على لينكدإن</h3><p>تابع صناع الفرق السعودية، وشارك شغلك عشان يشوفونك.</p></div>
           <div className="place-item"><h3>الفعاليات والبطولات المحلية في جدة</h3><p>احضر كمتطوع في التنظيم، وتعرّف على فرق العمل.</p></div>
@@ -220,7 +246,7 @@ export function MentorJourney() {
       </>}
 
       {screen === "no-match" && <>
-        <section className="screen-content"><div className="no-match-icon"><Info size={23} /></div><h1 className="screen-heading no-match-heading">ما عندي معلومات كافية عن هذا الدور</h1><p className="screen-subtitle">ما عندي عنه معلومات موثوقة، فما راح أخمّن لك.</p><p className="other-roles-label">أقرب مجال أقدر أساعدك فيه بثقة</p><div className="closest-field"><h2>{result?.closest_field}</h2><p>تصميم هويات الفرق وصناعة المحتوى. هذا المجال فيه أدوار قريبة من اهتماماتك بالإيسبورت.</p></div></section>
+        <section className="screen-content"><div className="no-match-icon"><Info size={23} /></div><h1 className="screen-heading no-match-heading">ما عندي معلومات كافية عن هذا الدور</h1><p className="screen-subtitle">ما عندي عنه معلومات موثوقة، فما راح أخمّن لك.</p><p className="other-roles-label">أقرب مجال أقدر أساعدك فيه بثقة</p><div className="closest-field"><h2>{result?.closest_field ?? "ما تحدد مجال أقرب"}</h2><p>{result?.closest_field ? FIELD_DESCRIPTIONS[result.closest_field] ?? "هذا مجال قريب من المهارات والخبرات التي شاركتها." : "جرّب تعديل إجاباتك وإضافة تفاصيل أكثر عن خبراتك واهتماماتك."}</p></div></section>
         <footer className="journey-footer"><Button variant="action" size="journey" onClick={() => { setResult(null); setScreen("skills"); }}>اعرض أقرب مجال</Button><Button variant="quiet" size="journey" onClick={() => setScreen("skills")}>عدّل إجاباتك</Button></footer>
       </>}
 
