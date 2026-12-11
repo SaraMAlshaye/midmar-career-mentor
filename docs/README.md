@@ -16,7 +16,6 @@ This folder contains the written project record. Use this page as the starting p
 
 ## Research and presentation
 
-- [Survey Questions](SURVEY_QUESTIONS.md) — questions used in the needs survey.
 - [Team & Testing](TEAM_AND_TESTING.md) — team context and prototype testing.
 - [Presentation Outline](PRESENTATION_OUTLINE.md) — presentation structure.
 
