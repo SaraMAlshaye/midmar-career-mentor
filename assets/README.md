@@ -1,7 +1,14 @@
-# Assets
+# Project Assets
 
-The project asset groups are documented in [docs/ASSET_INDEX.md](../docs/ASSET_INDEX.md).
+Approved visual and demo files are organized by category:
 
-The original PDF, PNG, WEBP, MP4, and design-system ZIP files have not yet been uploaded to this repository. Add them to the corresponding numbered folders after checking that each file is suitable for public release.
+- `01-brand/` — identity and brand exports.
+- `02-ui/` — interface screenshots and mockups.
+- `03-demo/` — approved demo and walkthrough materials.
+- `05-testing/` — privacy-reviewed testing visuals.
 
-Do not add raw survey responses, contact details, private tester messages, API keys, or environment files to this public repository.
+See [the asset index](../docs/ASSET_INDEX.md) for the full upload guide.
+
+The original PDFs, image exports, and video files are not all present in this repository yet. Folder names describe the intended organization, not a claim that every asset has been uploaded.
+
+Do not add raw survey responses, contact details, private tester messages, API keys, environment files, or fonts without redistribution permission.
