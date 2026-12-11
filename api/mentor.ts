@@ -110,7 +110,7 @@ function validateModelResult(value: unknown): MentorResult | null {
       id: source.id,
       name_ar: source.name_ar,
       match: Math.round(role.match),
-      skills: (role.skills as string[]).slice(0, 4),
+      skills: source.core_skills.slice(0, 4),
       why: role.why.trim(),
       plan
     });
