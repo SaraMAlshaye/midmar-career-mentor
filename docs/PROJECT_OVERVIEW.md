@@ -26,7 +26,6 @@
 ## روابط المشروع
 - Live prototype: https://midmar-career-mentor.vercel.app
 - Figma: https://www.figma.com/design/ayDIH0v8vUp2VCF1uxJrrO
-- Needs survey: https://forms.gle/wh8xaQDRGfBTyQFu7
 
 ## الفريق
 - رحمة راشد الشريف — قائدة الفريق وخبيرة المجال.
