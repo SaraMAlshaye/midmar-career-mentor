@@ -1,55 +1,49 @@
 # Project Asset Index
 
-The source handoff folder is organized into five groups. The original source files are retained by the project owner and should be uploaded into the matching folders after checking file contents and public-sharing permissions.
+This index explains where approved visual and presentation files belong in this repository. It does not mean every listed asset has already been uploaded.
 
-## 01 — Brand identity & design system
-Expected materials:
-- Brand guide PDF.
-- Logo and app icon PDF.
-- Brand color board (version 3) PDF.
-- Moodboard PDF.
-- Approved font comparison image.
-- MIDMAR design system v3 ZIP (logos, app icon, design tokens, components, and font files). This ZIP is excluded from the prepared public upload pack until font redistribution rights are confirmed.
+## Folder map
 
-Suggested repository folder: `assets/01-brand/`
+| Folder | Contents |
+| --- | --- |
+| `assets/01-brand/` | Brand guide, logo, app icon, moodboard, colors, approved identity exports |
+| `assets/02-ui/` | Interface screenshots, screen boards, desktop/mobile mockups, light/dark variants |
+| `assets/03-demo/` | Approved demo images, share card, and walkthrough video |
+| `assets/05-testing/` | Approved and privacy-reviewed testing visuals |
+| `docs/` | Written project, research, build, and presentation documents |
 
-## 02 — Interfaces & mockups
-Expected materials:
-- Desktop/mobile mockups.
+## Source package groups
+
+### 01 — Brand identity and design system
+- Brand guide, logo and app icon, color board, moodboard, and approved font comparison.
+- The design-system v3 ZIP is not included in the public upload pack until font redistribution rights are confirmed.
+
+### 02 — Interfaces and mockups
+- Desktop and mobile mockups.
 - Welcome, skills, experience, analysis, result, start-plan, no-match, and share-card screen exports.
 - Light and dark variants.
-- Full screen-board images.
 
-Suggested repository folder: `assets/02-ui/`
+### 03 — Concept and build
+- Project concept and MVP documents.
+- Build guide and approved live-platform walkthrough materials.
 
-## 03 — Concept & build
-Expected materials:
-- Project concept document.
-- MVP brief PDF.
-- Build guide for Sara and Othman.
-- Live platform walkthrough video.
-- Live platform share-card image.
+### 04 — Needs survey
+- Survey questions and public survey link.
+- Aggregated results only.
+- Do not upload raw response sheets unless they have been reviewed and explicitly cleared for public release.
 
-Suggested repository folder: `docs/03-product-and-build/` and `assets/03-demo/`
+### 05 — Presentation and testing
+- Presentation PDF, outline, and design reference.
+- Team and tester feedback summaries.
+- Do not publish private tester messages or identifiable feedback without permission.
 
-## 04 — Needs survey
-Expected materials:
-- Survey questions and link.
-- Aggregated survey results image.
+## Upload checklist
 
-The source folder also contains a spreadsheet of survey responses described as excluding contact details. **Do not upload raw responses to this public repository until reviewed and explicitly cleared for public release.** The aggregate figures are summarized in [Research & Validation](RESEARCH_AND_VALIDATION.md).
+Before adding a file:
+1. Confirm it is an approved final version, not a duplicate or draft.
+2. Use a clear, descriptive filename; avoid names such as `final-final-v3`.
+3. Place it in the matching numbered folder.
+4. Check that it contains no personal data, private feedback, credentials, or unlicensed fonts.
+5. Update this index if the folder contents change.
 
-Suggested repository folder: `docs/04-research/`
-
-## 05 — Presentation & testing
-Expected materials:
-- Hackathon presentation PDF.
-- Presentation outline PDF.
-- Presentation design system PDF.
-- Team and tester feedback summary.
-- Tester feedback images.
-
-Suggested repository folder: `docs/05-presentation/` and `assets/05-testing/`
-
-## Code status
-The supplied handoff index identifies a live platform and design/build materials, but the uploaded archive set does not include a complete application source repository. Add source code only after obtaining and reviewing the actual project code.
+**Important:** Empty folders may not appear on GitHub until they contain a tracked file. See [assets/README.md](../assets/README.md) for the asset policy.
