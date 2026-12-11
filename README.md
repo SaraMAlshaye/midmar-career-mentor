@@ -24,7 +24,6 @@ Many people are interested in working in esports, but are not sure what career o
 
 - **Live Platform:** https://midmar-career-mentor.vercel.app
 - **Figma Design:** https://www.figma.com/design/ayDIH0v8vUp2VCF1uxJrrO
-- **Needs Survey:** https://forms.gle/wh8xaQDRGfBTyQFu7
 
 ## Tech Stack | التقنيات المستخدمة
 
