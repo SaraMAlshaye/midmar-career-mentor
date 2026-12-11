@@ -1,81 +1,128 @@
-# مِضمار | Midmar Career Mentor
+# مِضمار | MIDMAR
+### لكل مهارةٍ ميدان · Every skill has a place
 
-**لكل مهارةٍ ميدان — Every skill has a place.**
+مرشد مهني ذكي يساعد المهتمين بدخول قطاع الرياضات الإلكترونية في المملكة على اكتشاف مسارات مهنية تناسب مهاراتهم وخبراتهم، مهما كان تخصصهم.
 
-An Arabic AI career mentor that helps people explore career paths in Saudi Arabia's esports industry based on their skills, experience, and interests.
+Midmar is a collaborative project exploring how people from different academic and professional backgrounds can find meaningful career paths in Saudi Arabia's esports industry.
 
-## Live project
-- **Live prototype:** https://midmar-career-mentor.vercel.app
-- **Figma:** https://www.figma.com/design/ayDIH0v8vUp2VCF1uxJrrO
-- **Needs survey:** https://forms.gle/wh8xaQDRGfBTyQFu7
+---
 
-## What it does
-Midmar guides users through five short questions about their background, skills, interests, experience, and preferred work context. It then presents up to three relevant esports career directions and practical first steps.
+## Explore the project
 
-## Technology
-- React + TypeScript
-- TanStack Start / Vite
-- Tailwind CSS
-- Vercel serverless API
-- Google Gemini (server-side)
+| Resource | Link |
+| --- | --- |
+| **Live prototype** | [midmar-career-mentor.vercel.app](https://midmar-career-mentor.vercel.app) |
+| **Figma design** | [Open the Figma file](https://www.figma.com/design/ayDIH0v8vUp2VCF1uxJrrO) |
+| **Needs survey** | [Open the survey](https://forms.gle/wh8xaQDRGfBTyQFu7) |
 
-## How the mentor works
-1. The user selects up to three skills, their experience, and an optional story (maximum 500 characters).
+## At a glance
+
+- **Purpose:** Career discovery for Saudi Arabia's esports ecosystem.
+- **Experience:** A short guided questionnaire followed by tailored career-role suggestions.
+- **Output:** Up to three relevant roles with explanations and practical starting steps.
+- **Audience:** Students, graduates, and professionals exploring esports careers beyond professional gameplay.
+
+## How it works
+
+1. The user shares relevant skills, experience, and a short optional background story.
 2. The frontend sends the answers to `POST /api/mentor`.
-3. The server sends the answers and private role knowledge base to Gemini.
-4. The API validates the JSON response and allows only role IDs present in `api/_data/roles.json`.
-5. The frontend displays three ranked roles and practical starting steps, or a no-match result.
+3. The server combines the answers with Midmar's curated role knowledge base and requests recommendations from Gemini.
+4. The API validates the response against the role IDs in `api/_data/roles.json`.
+5. The interface presents the suggested career directions and practical next steps.
 
-## Project structure
-- `src/` — application interface and user journey.
-- `src/lib/mentor.ts` — frontend request contract and response types.
-- `api/mentor.ts` — server-side Gemini endpoint.
-- `api/_data/roles.json` — 20 esports career roles across five fields.
-- `api/_data/system-prompt.ts` — private mentor instructions.
-- `docs/` — project, product, research, brand, build, team, testing, and handoff documentation.
-- `assets/` — location for approved project visuals and presentation assets.
+## Repository map
+
+```text
+midmar-career-mentor/
+├── api/
+│   ├── _data/
+│   │   ├── roles.json
+│   │   └── system-prompt.ts
+│   └── mentor.ts
+├── assets/
+│   ├── 01-brand/
+│   ├── 02-ui/
+│   ├── 03-demo/
+│   ├── 05-testing/
+│   └── README.md
+├── docs/
+│   ├── README.md
+│   ├── PROJECT_OVERVIEW.md
+│   ├── PRODUCT_MVP.md
+│   ├── RESEARCH_AND_VALIDATION.md
+│   ├── BRAND_GUIDELINES.md
+│   ├── BUILD_NOTES.md
+│   ├── TEAM_AND_TESTING.md
+│   ├── ASSET_INDEX.md
+│   ├── SURVEY_QUESTIONS.md
+│   ├── PRESENTATION_OUTLINE.md
+│   ├── BACKEND_SETUP.md
+│   └── ROLE_SOURCES.md
+├── src/
+│   └── Application frontend and user experience
+├── package.json
+├── vercel.json
+└── README.md
+```
+
+The folders above describe the intended organization; only files actually committed to GitHub are present. See [the documentation index](docs/README.md) and [asset index](docs/ASSET_INDEX.md).
 
 ## Documentation
-- [Project overview](docs/PROJECT_OVERVIEW.md)
-- [Product scope and MVP](docs/PRODUCT_MVP.md)
-- [Research and validation](docs/RESEARCH_AND_VALIDATION.md)
-- [Brand guidelines](docs/BRAND_GUIDELINES.md)
-- [Build notes](docs/BUILD_NOTES.md)
-- [Team and prototype testing](docs/TEAM_AND_TESTING.md)
-- [Asset index](docs/ASSET_INDEX.md)
-- [Survey questions](docs/SURVEY_QUESTIONS.md)
-- [Presentation outline](docs/PRESENTATION_OUTLINE.md)
-- [Backend setup](docs/BACKEND_SETUP.md)
-- [Role sources](docs/ROLE_SOURCES.md)
 
-## Team
-This is a collaborative team project. The team documented in the project materials is:
-- **Rahma Rashid Alsharif** — team lead and domain specialist
-- **Sara Mohammed Alshaye**
-- **Othman Mohammed Alomairy**
+| Document | What it covers |
+| --- | --- |
+| [Project Overview](docs/PROJECT_OVERVIEW.md) | Idea, problem, audience, solution, and team |
+| [Product & MVP](docs/PRODUCT_MVP.md) | Product scope and user journey |
+| [Research & Validation](docs/RESEARCH_AND_VALIDATION.md) | Survey findings and early feedback |
+| [Brand Guidelines](docs/BRAND_GUIDELINES.md) | Brand identity and visual direction |
+| [Build Notes](docs/BUILD_NOTES.md) | Original build brief and implementation handoff |
+| [Team & Testing](docs/TEAM_AND_TESTING.md) | Team context and prototype testing |
+| [Backend Setup](docs/BACKEND_SETUP.md) | API configuration and local testing |
+| [Role Sources](docs/ROLE_SOURCES.md) | References behind the career-role knowledge base |
+| [Survey Questions](docs/SURVEY_QUESTIONS.md) | Needs-survey questions |
+| [Presentation Outline](docs/PRESENTATION_OUTLINE.md) | Presentation structure |
+| [Asset Index](docs/ASSET_INDEX.md) | Visual assets and upload organization |
 
-This repository is maintained by Sara as a portfolio and project documentation space; it does not imply sole authorship of the team project.
+## Technology
 
-## Research snapshot
-The documented needs survey received 20 responses. Its recorded average usefulness rating for the proposed tool was 4.3/5. Two early prototype testers gave role-fit ratings averaging 3.75/5 and both said they would recommend the platform. More detail is available in [Research & Validation](docs/RESEARCH_AND_VALIDATION.md).
+- React and TypeScript
+- TanStack Start and Vite
+- Tailwind CSS
+- Vercel serverless API
+- Google Gemini (server-side integration)
 
-## Backend configuration
-Set these in Vercel Project Settings → Environment Variables:
-- `GEMINI_API_KEY` — required; create your own key in Google AI Studio.
-- `GEMINI_MODEL` — optional; defaults to the model configured in the API.
+## Run locally
 
-Never commit a real API key. Keep secrets in Vercel or local environment files that are excluded from Git.
-
-## Local development
-```sh
+```bash
 npm install
 npm run dev
 ```
 
-For local API testing, follow [Backend setup](docs/BACKEND_SETUP.md) and use `npx vercel dev`.
+For local API testing, follow [Backend Setup](docs/BACKEND_SETUP.md) and use the documented Vercel development workflow.
 
-## Deployment status
-The frontend and server-side mentor endpoint are committed in this repository. The live AI service still requires the Gemini environment variable in Vercel and a successful deployment using this repository. The backend has not been described as live until that deployment and an end-to-end test are confirmed.
+## Deployment and configuration
+
+The repository contains the frontend and server-side mentor endpoint. A working live AI flow depends on configuring `GEMINI_API_KEY` in Vercel and confirming a successful deployment and end-to-end test from this repository.
+
+- `GEMINI_API_KEY` — required server-side secret.
+- `GEMINI_MODEL` — optional model override, if supported by the API configuration.
+
+Never commit API keys, `.env` files, or other secrets.
+
+## Team & ownership
+
+Midmar is a **team project**. The team identified in the project materials is:
+
+- **Rahma Rashid Alsharif** — Team Lead & Domain Specialist
+- **Sara Mohammed Alshaye**
+- **Othman Mohammed Alomairy**
+
+This repository is maintained by Sara as a project and portfolio record. It does not claim that the collaborative work was created by one person.
+
+## Research snapshot
+
+The project materials report 20 needs-survey responses and an average usefulness rating of 4.3/5. Early prototype feedback is summarized in [Research & Validation](docs/RESEARCH_AND_VALIDATION.md). These are early validation signals, not evidence of a large-scale evaluation.
 
 ## Privacy
-Raw survey responses, contact details, and private tester messages are not published here. Only aggregated research findings and approved project materials should be shared.
+
+Publish only approved project materials and aggregated findings. Do not commit raw survey responses, contact details, private tester messages, API keys, or environment files.
